@@ -13,9 +13,10 @@
 
 </div>
 
-# LETSPred
 
-LETSPred é uma ferramenta de pipeline de aprendizado de máquina para prever a atividade de compostos químicos contra alvos biológicos. Ela utiliza descritores moleculares (DataWarrior) e pontuações de docking (GOLD) para classificar compostos como ativos ou inativos.
+O **LETSPred** é um pipeline de aprendizado de máquina projetado para **prever a atividade biológica de compostos químicos** contra alvos biológicos relevantes.
+Sua característica distintiva reside na integração de **dados de acoplamento molecular** com **descritores físico-químicos** de ligantes, derivados dos softwares GOLD e DataWarrior.
+Essa sinergia aprimora a precisão preditiva, superando as limitações das funções de pontuação quando aplicadas isoladamente
 
 A ferramenta está disponível em dois modos:
 - **CLI (Interface de Linha de Comando)** — executa via Docker (sem instalar Python) ou diretamente no Python local
