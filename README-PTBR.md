@@ -1,3 +1,18 @@
+<div align="center"> 
+    <img src="LOGO_Oficial.png" alt="Logo" style="width: 30rem">
+</div>
+
+
+
+
+<div align="center">
+    
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+
+</div>
+
 # LETSPred
 
 LETSPred é uma ferramenta de pipeline de aprendizado de máquina para prever a atividade de compostos químicos contra alvos biológicos. Ela utiliza descritores moleculares (DataWarrior) e pontuações de docking (GOLD) para classificar compostos como ativos ou inativos.
