@@ -60,8 +60,6 @@ Detailed reports:
 
 ## Installing LETSPred
 
-LETSpred is a machine learning pipeline tool for predicting the activity of chemical compounds against biological targets. It uses molecular descriptors (DataWarrior) and docking scores (GOLD) to classify compounds as active or inactive.
-
 The tool is available in two modes:
 - **CLI (Command-Line Interface)** — runs via Docker (no local Python installation required) or directly via a local Python environment
 - **GUI (Graphical Interface)** — runs a local web application with a FastAPI backend and React frontend
