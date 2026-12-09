@@ -96,7 +96,7 @@ This mode requires only Docker. There is no need to install Python, Node.js, or 
 >
 > **Linux users:** After installing Docker, follow the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) to run Docker without `sudo`.
 
-### Step 1 — Pull the LETSpred image
+### Pull the LETSpred image
 
 Open a terminal and run:
 
@@ -105,8 +105,8 @@ docker pull annotep/letspredcli:v1
 ```
 
 > You only need to do this once. The image is saved locally thereafter.
-
-### Step 2 — Prepare the input files
+## Running LETSPred
+### Step 1 — Prepare the input files
 
 Before running LETSpred, place the following files in a folder on your computer:
 
@@ -119,7 +119,7 @@ Before running LETSpred, place the following files in a folder on your computer:
 
 > These files are not included in the image and must be generated or obtained by you before proceeding.
 
-### Step 3 — Create a predictive model
+### Step 2 — Create a predictive model
 
 The `create-model` command trains machine learning models using your actives and decoys data. Replace `/path/to/your/files` with the actual path to the folder containing your files, and `project_name` with a name of your choice:
 
@@ -159,22 +159,7 @@ Pipeline complete! Results saved to: /data/project_name-20260319_1430
 
 Results are saved in a new folder inside `/path/to/your/files/`, with the prefix and a timestamp in the name (e.g. `project_name-20260319_1430`).
 
-### Step 4 — Predict using a pre-built model
-
-If you wish to use a model that is already trained and bundled with the tool:
-
-```bash
-docker run --rm \
-  --user $(id -u):$(id -g) \
-  -v /path/to/your/files:/data \
-  annotep/letspredcli:v1 prebuildmodel \
-  --build-name MODEL_NAME \
-  --actives-datawarrior /data/actives_datawarrior.txt \
-  --actives-consolidated /data/active_consolidated.csv \
-  --output /data/results_name
-```
-
-### Step 5 — Predict using your own trained model
+### Step 3 — Predict using your own trained model
 
 If you have previously run `create-model` and wish to use that model for new predictions:
 
@@ -275,15 +260,6 @@ python cli.py create-model \
   --actives-consolidated /path/to/active_consolidated.csv \
   --decoys-consolidated /path/to/decoys_consolidated.csv \
   --output project_name
-```
-
-**Use a pre-built model:**
-```bash
-python cli.py prebuildmodel \
-  --build MODEL_NAME \
-  --actives-datawarrior /path/to/actives_datawarrior.txt \
-  --actives-consolidated /path/to/active_consolidated.csv \
-  --output results_name
 ```
 
 **Use your own trained model:**
@@ -445,7 +421,6 @@ LETSpred-GUI/
     │   │   ├── routes.py       # API route handlers
     │   │   └── schemas.py      # Request/response schemas
     │   ├── core/               # Pipeline processing modules
-    │   ├── prebuildmodel/      # Pre-built model files
     │   ├── usermodel/          # User-trained models (generated)
     │   ├── output_predictions/ # Prediction results (generated)
     │   ├── main.py             # Pipeline orchestration
