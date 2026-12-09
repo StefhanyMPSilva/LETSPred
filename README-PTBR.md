@@ -48,7 +48,9 @@ docker pull annotep/letspredcli:v1
 
 > Você só precisa fazer isso uma vez. A imagem fica salva localmente.
 
-### Passo 2 — Preparar os arquivos de entrada
+## Executando o LETSPred
+
+### Passo 1 — Preparar os arquivos de entrada
 
 Antes de rodar o LETSpred, coloque os seguintes arquivos em uma pasta no seu computador:
 
@@ -61,7 +63,7 @@ Antes de rodar o LETSpred, coloque os seguintes arquivos em uma pasta no seu com
 
 > Esses arquivos não estão incluídos na imagem e precisam ser gerados ou obtidos por você antes de continuar.
 
-### Passo 3 — Criar um modelo preditivo
+### Passo 2 — Criar um modelo preditivo
 
 O comando `create-model` treina modelos de machine learning com seus dados de ativos e decoys. Substitua `/caminho/para/seus/arquivos` pelo caminho real da pasta com seus arquivos e `nome_do_projeto` pelo nome que desejar:
 
@@ -101,22 +103,7 @@ Pipeline complete! Results saved to: /data/nome_do_projeto-20260319_1430
 
 Os resultados são salvos em uma nova pasta dentro de `/caminho/para/seus/arquivos/`, com o prefixo e um timestamp no nome (ex: `nome_do_projeto-20260319_1430`).
 
-### Passo 4 — Prever com um modelo pré-construído
-
-Se quiser usar um modelo já treinado e incluído na ferramenta:
-
-```bash
-docker run --rm \
-  --user $(id -u):$(id -g) \
-  -v /caminho/para/seus/arquivos:/data \
-  annotep/letspredcli:v1 prebuildmodel \
-  --build-name NOME_DO_MODELO \
-  --actives-datawarrior /data/actives_datawarrior.txt \
-  --actives-consolidated /data/active_consolidated.csv \
-  --output /data/nome_dos_resultados
-```
-
-### Passo 5 — Prever com seu próprio modelo treinado
+### Passo 3 — Prever com seu próprio modelo treinado
 
 Se você já executou o `create-model` anteriormente e quer usar aquele modelo para novas predições:
 
@@ -218,15 +205,6 @@ python cli.py create-model \
   --actives-consolidated /caminho/active_consolidated.csv \
   --decoys-consolidated /caminho/decoys_consolidated.csv \
   --output nome_do_projeto
-```
-
-**Usar um modelo pré-construído:**
-```bash
-python cli.py prebuildmodel \
-  --build NOME_DO_MODELO \
-  --actives-datawarrior /caminho/actives_datawarrior.txt \
-  --actives-consolidated /caminho/active_consolidated.csv \
-  --output nome_dos_resultados
 ```
 
 **Usar seu próprio modelo treinado:**
@@ -401,7 +379,6 @@ LETSpred-GUI/
     │   │   ├── routes.py       # Handlers das rotas da API
     │   │   └── schemas.py      # Schemas de requisição/resposta
     │   ├── core/               # Módulos de processamento do pipeline
-    │   ├── prebuildmodel/      # Arquivos de modelos pré-construídos
     │   ├── usermodel/          # Modelos treinados pelo usuário (gerado)
     │   ├── output_predictions/ # Resultados das predições (gerado)
     │   ├── main.py             # Orquestração do pipeline
