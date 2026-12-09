@@ -33,6 +33,8 @@ Detailed reports:
   - Specificity
   - MCC
   - AUC ROC
+  - PR-AUC
+  - BEDROC
  
 - **Applicability Domain:**
   - Graphic
@@ -47,8 +49,7 @@ Detailed reports:
 - Reuse of generated models
 
 #
-**Conclusion:**  
-LETSPred constitutes a robust and standardized resource to support **drug discovery research**.
+
 
 
 <div align="center"> 
